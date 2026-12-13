@@ -1,6 +1,6 @@
-# BioAMP: Portable WiFi Potentiostat & Mobile Analysis Suite
+# Health Sense: Portable WiFi Potentiostat & Mobile Analysis Suite
 
-BioAMP is an open-source portable electrochemical biosensing platform built on an Arduino-based potentiostat and a Flutter mobile app. The device creates its own WiFi hotspot; the app connects directly-no router required.
+Health Sense is an open-source portable electrochemical biosensing platform built on an Arduino-based potentiostat and a Flutter mobile app. The device creates its own WiFi hotspot; the app connects directly-no router required.
 
 Supported techniques: **Cyclic Voltammetry (CV)**, **Differential Pulse Voltammetry (DPV)**, **Amperometry (AMP)**, and **Analyte-specific diagnostics**.
 
@@ -43,9 +43,9 @@ Supported techniques: **Cyclic Voltammetry (CV)**, **Differential Pulse Voltamme
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│  BioAMP Device (Arduino)                                         │
+│  Health Sense Device (Arduino)                                         │
 │                                                                  │
-│  WiFi AP "BioAMP" ──► REST API on 192.168.4.1:80               │
+│  WiFi AP "Health Sense" ──► REST API on 192.168.4.1:80               │
 │       │                                                          │
 │  DAC (MCP4725) ──► electrochemical cell ──► ADC (ADS1115)       │
 │       │                                         │                │
@@ -57,9 +57,9 @@ Supported techniques: **Cyclic Voltammetry (CV)**, **Differential Pulse Voltamme
 ┌──────────────────────────────────────────────────────────────────┐
 │  Flutter Mobile App                                              │
 │                                                                  │
-│  Connect to "BioAMP" WiFi                                        │
+│  Connect to "Health Sense" WiFi                                        │
 │       │                                                          │
-│  Ping /whoami  ──►  Confirm BioAMP identity                      │
+│  Ping /whoami  ──►  Confirm Health Sense identity                      │
 │       │                                                          │
 │  Select test  ──►  POST config  ──►  Poll /[mode]data            │
 │       │                                    │                     │
@@ -71,9 +71,9 @@ Supported techniques: **Cyclic Voltammetry (CV)**, **Differential Pulse Voltamme
 
 ### Typical session
 
-1. Power on the BioAMP device. It starts the "BioAMP" hotspot.
-3. On your phone, join **BioAMP** (password: `bioamp123`).
-4. Open the app → tap **Connect to BioAMP** (auto-detects `192.168.4.1`).
+1. Power on the Health Sense device. It starts the "Health Sense" hotspot.
+3. On your phone, join **Health Sense** (password: `Health Sense123`).
+4. Open the app → tap **Connect to Health Sense** (auto-detects `192.168.4.1`).
 5. Choose a test mode, fill in parameters, tap **Start**.
 6. Watch data stream in real time; download CSV when done.
 7. For analyte tests, the result and normal-range interpretation appear automatically.
@@ -165,7 +165,7 @@ healthSense/
 
 Expected serial output:
 ```
-Starting AP: BioAMP
+Starting AP: Health Sense
 AP IP: 192.168.4.1
 ```
 
@@ -197,7 +197,7 @@ Grant local network access when prompted (required for direct AP-mode communicat
 
 ## REST API Reference
 
-Base URL: `http://192.168.4.1` (when connected to BioAMP hotspot)
+Base URL: `http://192.168.4.1` (when connected to Health Sense hotspot)
 
 All request bodies and responses are **JSON**. All responses include `Access-Control-Allow-Origin: *`.
 
@@ -205,7 +205,7 @@ All request bodies and responses are **JSON**. All responses include `Access-Con
 
 | Method | Endpoint | Response |
 |---|---|---|
-| GET | `/whoami` | `{"name":"BioAMP"}` |
+| GET | `/whoami` | `{"name":"Health Sense"}` |
 
 ### Analyte test
 
@@ -372,7 +372,7 @@ Subclass the existing pattern: create `mymode_config_page.dart` that builds a li
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| "No response from 192.168.4.1" | Phone not on BioAMP WiFi | Connect to **BioAMP** (password `bioamp123`) first |
+| "No response from 192.168.4.1" | Phone not on Health Sense WiFi | Connect to **Health Sense** (password `Health Sense123`) first |
 | Device found but test never starts | Serial timeout / firmware hung | Reset Arduino; check Serial Monitor for errors |
 | Data stream stops mid-test | 5 s HTTP timeout exceeded | Reduce polling interval or increase firmware step time |
 | CSV has mismatched x/y lengths | Race condition during export | Fixed in current version (snapshot taken before export) |
